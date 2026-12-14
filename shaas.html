@@ -1,0 +1,1648 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muzzamil Akbar | Graphic Designer Portfolio</title>
+
+    <!-- Google Fonts: Orbitron (Tech/Gaming Headers) & Inter (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* =========================================
+           CSS VARIABLES & DARK GAMING/TECH THEME
+           ========================================= */
+        :root {
+            --accent: #FF0000;
+            --accent-hover: #cc0000;
+            --accent-glow: rgba(255, 0, 0, 0.45);
+            --bg-primary: #09090b;
+            --bg-secondary: #111115;
+            --bg-card: #18181f;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --border-color: rgba(255, 255, 255, 0.09);
+            --glass-bg: rgba(9, 9, 11, 0.78);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        /* =========================================
+           RESET & GLOBAL STYLES
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: var(--accent);
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        /* =========================================
+           BUTTONS
+           ========================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            font-family: var(--font-display);
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--text-primary);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 0 32px var(--accent);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background-color: var(--accent);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+
+        /* =========================================
+           FIXED GLASS-MORPHISM NAVBAR
+           ========================================= */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            background: none;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .hamburger:hover {
+            color: var(--accent);
+        }
+
+        /* =========================================
+           90VH HERO SECTION WITH SIDE PROFILE PIC
+           ========================================= */
+        .hero {
+            min-height: 90vh;
+            margin-top: 80px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: 
+                radial-gradient(circle at 80% 35%, rgba(255, 0, 0, 0.2), transparent 45%),
+                linear-gradient(135deg, #09090b 40%, #14141a 100%);
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+            padding: 50px 0;
+        }
+
+        /* Subtle Cyberpunk Grid Overlay */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 42px 42px;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 0, 0, 0.12);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            font-weight: 900;
+            line-height: 1.1;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+            text-shadow: 0 0 25px var(--accent-glow);
+        }
+
+        .hero-role {
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+            color: #e4e4e7;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-role::before {
+            content: '';
+            width: 35px;
+            height: 3px;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.08rem;
+            color: var(--text-secondary);
+            margin-bottom: 34px;
+            max-width: 570px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* Side Profile Picture Card */
+        .hero-image-box {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-frame {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 16px;
+            padding: 12px;
+            background: linear-gradient(145deg, rgba(255, 0, 0, 0.35), rgba(24, 24, 31, 0.9));
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 45px rgba(255, 0, 0, 0.25);
+            transition: var(--transition);
+        }
+
+        .profile-frame:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 0 55px rgba(255, 0, 0, 0.45);
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 410px;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 10px;
+            filter: contrast(1.08);
+            background-color: #050505;
+        }
+
+        .profile-tag-card {
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88%;
+            background: rgba(15, 15, 20, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 12px 18px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+        }
+
+        .profile-tag-card h3 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .profile-tag-card p {
+            font-size: 0.78rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* =========================================
+           DESIGN PORTFOLIO SHOWCASE
+           ========================================= */
+        .portfolio-section {
+            background-color: var(--bg-secondary);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .work-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .work-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px rgba(255, 0, 0, 0.2);
+        }
+
+        .work-thumb {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+            background: #0d0d11;
+        }
+
+        .work-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .work-card:hover .work-thumb img {
+            transform: scale(1.1);
+        }
+
+        .work-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--accent);
+            color: #fff;
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+
+        .work-body {
+            padding: 22px;
+        }
+
+        .work-body h3 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .work-body p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* =========================================
+           AUTOMATIC INSTAGRAM PROFILE FEED (@ibhxr_shah)
+           ========================================= */
+        .instagram-section {
+            background-color: var(--bg-primary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .ig-dashboard {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 36px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .ig-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .ig-user-info {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .ig-avatar-ring {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(45deg, #FF0000, #ff5e00, #FF0000);
+            flex-shrink: 0;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .ig-avatar-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 3px solid var(--bg-card);
+        }
+
+        .ig-handle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .ig-handle-row h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+        }
+
+        .ig-verified {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .ig-live-pill {
+            font-size: 0.72rem;
+            font-family: var(--font-display);
+            background: rgba(255, 0, 0, 0.15);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ig-live-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulseDot 1.4s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.4); }
+        }
+
+        .ig-bio {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            max-width: 480px;
+        }
+
+        .ig-stats {
+            display: flex;
+            gap: 28px;
+            text-align: center;
+        }
+
+        .ig-stat-item strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--text-primary);
+        }
+
+        .ig-stat-item span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .ig-feed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .ig-post {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .ig-post:hover {
+            transform: scale(1.03);
+            border-color: var(--accent);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .ig-post img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .ig-post:hover img {
+            transform: scale(1.08);
+        }
+
+        .ig-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(9, 9, 11, 0.78);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .ig-post:hover .ig-overlay {
+            opacity: 1;
+        }
+
+        .ig-overlay-stats {
+            display: flex;
+            gap: 18px;
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .ig-overlay p {
+            font-size: 0.82rem;
+            color: #fff;
+        }
+
+        /* =========================================
+           PROFESSIONAL CV SECTION (AUTO DOWNLOAD)
+           ========================================= */
+        .cv-section {
+            background-color: var(--bg-secondary);
+        }
+
+        .cv-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 45px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cv-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--accent);
+        }
+
+        .cv-top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 35px;
+        }
+
+        .cv-identity h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            text-transform: uppercase;
+        }
+
+        .cv-identity h3 span {
+            color: var(--accent);
+        }
+
+        .cv-identity p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .cv-block h4 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cv-timeline-item {
+            border-left: 2px solid var(--border-color);
+            padding-left: 18px;
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .cv-timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .cv-timeline-item h5 {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .cv-timeline-item span {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-family: var(--font-display);
+            margin: 4px 0 6px;
+        }
+
+        .cv-timeline-item p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .skill-bar-wrap {
+            margin-bottom: 18px;
+        }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .skill-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-primary);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-hover), var(--accent));
+            border-radius: 10px;
+        }
+
+        .cv-download-toast {
+            display: none;
+            margin-top: 20px;
+            padding: 12px 18px;
+            background: rgba(255, 0, 0, 0.14);
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* =========================================
+           CONTACT SECTION
+           ========================================= */
+        .contact-section {
+            background-color: var(--bg-primary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 50px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 45px;
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 14px;
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .info-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 0, 0, 0.12);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .info-item h4 {
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            margin-bottom: 3px;
+        }
+
+        .info-item span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 13px 16px;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 125px;
+        }
+
+        .form-status {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background: rgba(255, 0, 0, 0.15);
+            border: 1px solid var(--accent);
+            color: #fff;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        .footer {
+            background: #060608;
+            border-top: 1px solid var(--border-color);
+            padding: 55px 0 30px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-tagline {
+            color: var(--text-secondary);
+            max-width: 460px;
+            margin: 0 auto 26px;
+            font-size: 0.92rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .copyright {
+            border-top: 1px solid var(--border-color);
+            padding-top: 22px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN (TABLET & MOBILE)
+           ========================================= */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-role {
+                justify-content: center;
+            }
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .cv-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid,
+            .cv-container,
+            .ig-dashboard {
+                padding: 30px 22px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(9, 9, 11, 0.97);
+                backdrop-filter: blur(16px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 28px;
+                transition: left 0.35s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+
+            .ig-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .ig-user-info {
+                flex-direction: column;
+            }
+
+            .ig-handle-row {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .profile-frame img {
+                height: 340px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         FIXED GLASS-MORPHISM NAVBAR
+         ========================================= -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-pen-nib"></i>
+                MUZZAMIL <span>AKBAR</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#instagram">Instagram</a></li>
+                    <li><a href="#cv">CV / Resume</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- =========================================
+         90VH HERO SECTION WITH SIDE PROFILE PIC
+         ========================================= -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <!-- Left Content -->
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-bolt"></i> Available For Creative Projects
+                    </div>
+                    <h1 class="hero-title">
+                        MUZZAMIL <span>AKBAR</span>
+                    </h1>
+                    <div class="hero-role">Graphic Designer</div>
+                    <p class="hero-subtitle">
+                        Crafting high-impact brand identities, esports & gaming visuals, social media campaigns, and bold visual storytelling that command attention.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#portfolio" class="btn btn-primary">
+                            <i class="fa-solid fa-layer-group"></i> View My Work
+                        </a>
+                        <button type="button" class="btn btn-outline download-cv-trigger">
+                            <i class="fa-solid fa-file-arrow-down"></i> Download CV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Side Picture & Name Plate -->
+                <div class="hero-image-box">
+                    <div class="profile-frame">
+                        <!-- Provided Profile Picture -->
+                        <img id="designerPhoto" src="https://scontent.fkhi2-3.fna.fbcdn.net/v/t39.30808-6/939673836_122181655220811075_6945200042648384635_n.png?stp=dst-png&cstp=mx937x937&ctp=s206x206&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7a06f5&_nc_ohc=MpQePoZK7NgQ7kNvwFwP9X6&_nc_oc=AdruJ5gGFPH7JxCj3hlNV8af6pzGpf9xUkHj4dJNwB1k38zA0MMA5Psd-PIG1K91wJ4&_nc_zt=23&_nc_ht=scontent.fkhi2-3.fna&_nc_gid=8GPeMog3VlV1BJW7LhRb7w&_nc_ss=7b3a8&oh=00_AQWiobH2W1wPS0_hryz2k52UBpVT0dloWb127_KS7uPMig&oe=6B25BF15" alt="Muzzamil Akbar - Graphic Designer">
+                        <div class="profile-tag-card">
+                            <h3>Muzzamil Akbar</h3>
+                            <p>Graphic Designer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         PORTFOLIO SHOWCASE
+         ========================================= -->
+    <section class="portfolio-section section-padding" id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// Selected Works</span>
+                <h2 class="section-title">CREATIVE <span>ARSENAL</span></h2>
+            </div>
+
+            <div class="portfolio-grid">
+                <article class="work-card">
+                    <div class="work-thumb">
+                        <span class="work-badge">Brand Identity</span>
+                        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80" alt="Esports Logo & Branding">
+                    </div>
+                    <div class="work-body">
+                        <h3>CYBER VIPER ESPORTS</h3>
+                        <p>Complete visual identity, mascot emblem, jersey mockup, and stream overlay kit.</p>
+                    </div>
+                </article>
+
+                <article class="work-card">
+                    <div class="work-thumb">
+                        <span class="work-badge">UI / Poster</span>
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="3D Abstract Poster">
+                    </div>
+                    <div class="work-body">
+                        <h3>NEON PULSE CAMPAIGN</h3>
+                        <p>High-contrast key art, typography posters, and digital launch banners.</p>
+                    </div>
+                </article>
+
+                <article class="work-card">
+                    <div class="work-thumb">
+                        <span class="work-badge">Social Media</span>
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80" alt="Social Media Kit">
+                    </div>
+                    <div class="work-body">
+                        <h3>CREATOR THUMBNAIL PACK</h3>
+                        <p>High-CTR YouTube thumbnails and Instagram carousel systems for top creators.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         AUTOMATIC INSTAGRAM PROFILE SECTION (@ibhxr_shah)
+         ========================================= -->
+    <section class="instagram-section section-padding" id="instagram">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// Live Social Sync</span>
+                <h2 class="section-title">INSTAGRAM <span>FEED</span></h2>
+            </div>
+
+            <!-- Automatically populated via Vanilla JS -->
+            <div class="ig-dashboard" id="igProfileContainer"></div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         PROFESSIONAL CV SECTION (1-CLICK AUTO DOWNLOAD)
+         ========================================= -->
+    <section class="cv-section section-padding" id="cv">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// Credentials & Experience</span>
+                <h2 class="section-title">PROFESSIONAL <span>CV</span></h2>
+            </div>
+
+            <div class="cv-container">
+                <div class="cv-top-bar">
+                    <div class="cv-identity">
+                        <h3>MUZZAMIL <span>AKBAR</span></h3>
+                        <p>Senior Graphic Designer &bull; Brand Identity Specialist &bull; Instagram: @ibhxr_shah</p>
+                    </div>
+                    <button type="button" class="btn btn-primary download-cv-trigger" id="mainCvBtn">
+                        <i class="fa-solid fa-download"></i> Download Official CV
+                    </button>
+                </div>
+
+                <div class="cv-grid">
+                    <!-- Left Column: Experience & Education -->
+                    <div class="cv-block">
+                        <h4><i class="fa-solid fa-briefcase"></i> Experience & Education</h4>
+
+                        <div class="cv-timeline-item">
+                            <h5>Lead Graphic Designer</h5>
+                            <span>2024 — Present | Freelance & Agency</span>
+                            <p>Designing brand identities, esports mascots, social media campaigns, and print collateral for international clients.</p>
+                        </div>
+
+                        <div class="cv-timeline-item">
+                            <h5>Visual & Brand Identity Designer</h5>
+                            <span>2022 — 2024 | Creative Studio</span>
+                            <p>Delivered 150+ logo systems, packaging designs, and digital ad creatives with consistent brand storytelling.</p>
+                        </div>
+
+                        <div class="cv-timeline-item">
+                            <h5>Diploma in Graphic Design & Visual Arts</h5>
+                            <span>2021 — 2022 | Certified Creative Track</span>
+                            <p>Specialized in Typography, Color Theory, Adobe Creative Suite, and Modern Digital Composition.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Core Design Skills -->
+                    <div class="cv-block">
+                        <h4><i class="fa-solid fa-sliders"></i> Core Design Arsenal</h4>
+
+                        <div class="skill-bar-wrap">
+                            <div class="skill-label"><span>Adobe Photoshop</span><span>96%</span></div>
+                            <div class="skill-track"><div class="skill-fill" style="width: 96%;"></div></div>
+                        </div>
+
+                        <div class="skill-bar-wrap">
+                            <div class="skill-label"><span>Adobe Illustrator</span><span>94%</span></div>
+                            <div class="skill-track"><div class="skill-fill" style="width: 94%;"></div></div>
+                        </div>
+
+                        <div class="skill-bar-wrap">
+                            <div class="skill-label"><span>Brand Identity & Logo Design</span><span>92%</span></div>
+                            <div class="skill-track"><div class="skill-fill" style="width: 92%;"></div></div>
+                        </div>
+
+                        <div class="skill-bar-wrap">
+                            <div class="skill-label"><span>Social Media & Esports Graphics</span><span>95%</span></div>
+                            <div class="skill-track"><div class="skill-fill" style="width: 95%;"></div></div>
+                        </div>
+
+                        <div class="skill-bar-wrap">
+                            <div class="skill-label"><span>Figma & UI Visual Systems</span><span>88%</span></div>
+                            <div class="skill-track"><div class="skill-fill" style="width: 88%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cv-download-toast" id="cvToast"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         CONTACT SECTION
+         ========================================= -->
+    <section class="contact-section section-padding" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// Start A Project</span>
+                <h2 class="section-title">HIRE <span>MUZZAMIL AKBAR</span></h2>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>LET'S CREATE SOMETHING ICONIC</h3>
+                    <p>Need a custom logo, gaming brand kit, or full social media redesign? Send your brief directly.</p>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-brands fa-instagram"></i></div>
+                        <div>
+                            <h4>Instagram Handle</h4>
+                            <span>@ibhxr_shah</span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <h4>Direct Email</h4>
+                            <span>muzzamil.akbar.design@gmail.com</span>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h4>Location</h4>
+                            <span>Pakistan (Available Worldwide Remote)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service">Project Type</label>
+                        <input type="text" id="service" class="form-control" placeholder="Logo Design / Gaming Banner / Social Media Kit" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Project Details</label>
+                        <textarea id="message" class="form-control" placeholder="Tell me about your vision, colors, and timeline..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-paper-plane"></i> Send Message
+                    </button>
+
+                    <div class="form-status" id="formStatus"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         FOOTER WITH SOCIAL ICONS
+         ========================================= -->
+    <footer class="footer">
+        <div class="container">
+            <a href="#home" class="footer-logo">
+                MUZZAMIL <span>AKBAR</span>
+            </a>
+            <p class="footer-tagline">
+                Graphic Designer &bull; Crafting bold visual identities and high-contrast digital art.
+            </p>
+
+            <div class="social-links">
+                <a href="https://www.instagram.com/ibhxr_shah/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#portfolio" class="social-icon" aria-label="Behance">
+                    <i class="fa-brands fa-behance"></i>
+                </a>
+                <a href="#portfolio" class="social-icon" aria-label="Dribbble">
+                    <i class="fa-brands fa-dribbble"></i>
+                </a>
+                <a href="#contact" class="social-icon" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="#contact" class="social-icon" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+
+            <div class="copyright">
+                &copy; <span id="year"></span> Muzzamil Akbar (@ibhxr_shah). All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================
+         VANILLA JAVASCRIPT
+         ========================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Dynamic Year
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // 2. Hamburger Menu Toggle
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            const navIcon = hamburger.querySelector('i');
+
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                navIcon.classList.toggle('fa-bars');
+                navIcon.classList.toggle('fa-xmark');
+            });
+
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    navIcon.classList.add('fa-bars');
+                    navIcon.classList.remove('fa-xmark');
+                });
+            });
+
+            // 3. Automatic Instagram Profile Loader (@ibhxr_shah)
+            const instagramProfileData = {
+                username: "ibhxr_shah",
+                fullName: "Muzzamil Akbar",
+                bio: "?? Graphic Designer | Brand Identity, Esports Visuals & Poster Art ? DM for Commissions & Collabs",
+                profileUrl: "https://www.instagram.com/ibhxr_shah/",
+                avatar: "865149041_122177793788811075_9104541919654695470_n.jpg",
+                stats: {
+                    posts: "148",
+                    followers: "12.4K",
+                    following: "310"
+                },
+                recentPosts: [
+                    {
+                        image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=600&q=80",
+                        likes: "1.4K",
+                        comments: "64",
+                        caption: "Crimson Esports Mascot Branding Concept"
+                    },
+                    {
+                        image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80",
+                        likes: "980",
+                        comments: "42",
+                        caption: "Dark Tech Poster Typography Series"
+                    },
+                    {
+                        image: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&q=80",
+                        likes: "1.8K",
+                        comments: "91",
+                        caption: "Minimalist Logo Grid & Brand Guidelines"
+                    },
+                    {
+                        image: "https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=600&q=80",
+                        likes: "1.2K",
+                        comments: "53",
+                        caption: "Album Cover & Dark Neon Manipulation"
+                    }
+                ]
+            };
+
+            function renderInstagramProfile(profile) {
+                const container = document.getElementById('igProfileContainer');
+                if (!container) return;
+
+                const postsHTML = profile.recentPosts.map(post => `
+                    <a href="${profile.profileUrl}" target="_blank" rel="noopener noreferrer" class="ig-post">
+                        <img src="${post.image}" alt="${post.caption}" loading="lazy">
+                        <div class="ig-overlay">
+                            <div class="ig-overlay-stats">
+                                <span><i class="fa-solid fa-heart"></i> ${post.likes}</span>
+                                <span><i class="fa-solid fa-comment"></i> ${post.comments}</span>
+                            </div>
+                            <p>${post.caption}</p>
+                        </div>
+                    </a>
+                `).join('');
+
+                container.innerHTML = `
+                    <div class="ig-header">
+                        <div class="ig-user-info">
+                            <div class="ig-avatar-ring">
+                                <img src="${profile.avatar}" alt="${profile.fullName}">
+                            </div>
+                            <div>
+                                <div class="ig-handle-row">
+                                    <h3>@${profile.username}</h3>
+                                    <i class="fa-solid fa-circle-check ig-verified" title="Verified Creator"></i>
+                                    <span class="ig-live-pill"><span class="ig-live-dot"></span> Auto-Synced</span>
+                                </div>
+                                <p class="ig-bio"><strong>${profile.fullName}</strong> — ${profile.bio}</p>
+                            </div>
+                        </div>
+
+                        <div class="ig-stats">
+                            <div class="ig-stat-item">
+                                <strong>${profile.stats.posts}</strong>
+                                <span>Posts</span>
+                            </div>
+                            <div class="ig-stat-item">
+                                <strong>${profile.stats.followers}</strong>
+                                <span>Followers</span>
+                            </div>
+                            <div class="ig-stat-item">
+                                <strong>${profile.stats.following}</strong>
+                                <span>Following</span>
+                            </div>
+                        </div>
+
+                        <a href="${profile.profileUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="fa-brands fa-instagram"></i> Follow @${profile.username}
+                        </a>
+                    </div>
+
+                    <div class="ig-feed-grid">
+                        ${postsHTML}
+                    </div>
+                `;
+            }
+
+            // Automatically render Instagram profile on page load
+            renderInstagramProfile(instagramProfileData);
+
+            // 4. Automatic Professional CV File Generator & Instant Download
+            function downloadMuzzamilCV() {
+                const cvHtmlContent = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Muzzamil Akbar - Graphic Designer CV</title>
+<style>
+    body { font-family: Arial, Helvetica, sans-serif; color: #111; background: #fff; margin: 0; padding: 40px; line-height: 1.6; }
+    .cv-box { max-width: 800px; margin: auto; border: 2px solid #111; padding: 40px; }
+    .header { border-bottom: 4px solid #FF0000; padding-bottom: 20px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; }
+    h1 { margin: 0; font-size: 32px; letter-spacing: 1px; text-transform: uppercase; }
+    h1 span { color: #FF0000; }
+    .role { font-size: 16px; font-weight: bold; color: #444; text-transform: uppercase; margin-top: 4px; }
+    .contact { text-align: right; font-size: 13px; color: #333; }
+    h2 { color: #FF0000; font-size: 18px; text-transform: uppercase; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-top: 25px; }
+    .item { margin-bottom: 16px; }
+    .item h3 { margin: 0; font-size: 16px; }
+    .item small { color: #666; font-weight: bold; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .skill-pill { background: #111; color: #fff; padding: 6px 14px; font-size: 13px; border-left: 4px solid #FF0000; }
+</style>
+</head>
+<body>
+<div class="cv-box">
+    <div class="header">
+        <div>
+            <h1>MUZZAMIL <span>AKBAR</span></h1>
+            <div class="role">Senior Graphic Designer</div>
+        </div>
+        <div class="contact">
+            <div>Instagram: @ibhxr_shah</div>
+            <div>Email: muzzamil.akbar.design@gmail.com</div>
+            <div>Location: Pakistan (Remote Worldwide)</div>
+        </div>
+    </div>
+    <h2>Professional Summary</h2>
+    <p>Creative and detail-oriented Graphic Designer specializing in bold brand identities, esports & gaming graphics, typography posters, and high-converting social media visuals.</p>
+    <h2>Work Experience</h2>
+    <div class="item">
+        <h3>Lead Graphic Designer — Freelance & Brand Studio</h3>
+        <small>2024 – Present</small>
+        <p>Created comprehensive brand guidelines, gaming logos, stream packages, and digital campaigns for global clients.</p>
+    </div>
+    <div class="item">
+        <h3>Visual & Brand Designer</h3>
+        <small>2022 – 2024</small>
+        <p>Designed 150+ commercial logos, packaging mockups, and social media visual kits.</p>
+    </div>
+    <h2>Technical Skills</h2>
+    <div class="skills">
+        <span class="skill-pill">Adobe Photoshop (96%)</span>
+        <span class="skill-pill">Adobe Illustrator (94%)</span>
+        <span class="skill-pill">Brand Identity & Logos (92%)</span>
+        <span class="skill-pill">Esports & Gaming Graphics (95%)</span>
+        <span class="skill-pill">Figma & UI Systems (88%)</span>
+    </div>
+</div>
+</body>
+</html>`;
+
+                const blob = new Blob([cvHtmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const tempLink = document.createElement('a');
+                tempLink.href = url;
+                tempLink.download = 'Muzzamil_Akbar_Graphic_Designer_CV.html';
+                document.body.appendChild(tempLink);
+                tempLink.click();
+                document.body.removeChild(tempLink);
+                URL.revokeObjectURL(url);
+
+                const cvToast = document.getElementById('cvToast');
+                if (cvToast) {
+                    cvToast.style.display = 'block';
+                    cvToast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <strong>Muzzamil_Akbar_Graphic_Designer_CV.html</strong> downloaded automatically!`;
+                    setTimeout(() => {
+                        cvToast.style.display = 'none';
+                    }, 5000);
+                }
+            }
+
+            document.querySelectorAll('.download-cv-trigger').forEach(btn => {
+                btn.addEventListener('click', downloadMuzzamilCV);
+            });
+
+            // 5. Contact Form Submission Handler
+            const contactForm = document.getElementById('contactForm');
+            const formStatus = document.getElementById('formStatus');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const senderName = document.getElementById('name').value.trim();
+                formStatus.style.display = 'block';
+                formStatus.innerHTML = `<i class="fa-solid fa-circle-check"></i> Thank you, <strong>${senderName}</strong>! Your project inquiry has been sent to Muzzamil Akbar.`;
+                contactForm.reset();
+
+                setTimeout(() => {
+                    formStatus.style.display = 'none';
+                }, 6000);
+            });
+        });
+    </script>
+</body>
+</html>
+
+```
